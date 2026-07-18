@@ -51,7 +51,7 @@ namespace OrderGenerator.Core.Services
             _sessionId = null;
             _logger.LogWarning("Logout FIX efetuado: {SessionID}", sessionID);
 
-            // Cancela todas as ordens pendentes — a sessão não está mais disponível.
+            // Cancela todas as Orders pendentes — a sessão não está mais disponível.
             foreach (var kv in _pendingOrders)
             {
                 kv.Value.TrySetException(new InvalidOperationException("Sessão FIX desconectada."));

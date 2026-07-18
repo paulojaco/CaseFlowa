@@ -1,15 +1,19 @@
+using OrderGenerator.Core.Interfaces;
+using OrderGenerator.Core.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Adiciona serviços ao contêiner.
 
 builder.Services.AddControllers();
-// Saiba mais sobre como configurar Swagger/OpenAPI em https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+builder.Services.AddSingleton<FixInitiatorService>();
+builder.Services.AddSingleton<IFixInitiatorService>(sp => sp.GetRequiredService<FixInitiatorService>());
+builder.Services.AddHostedService<InitiatorHostedService>();
+
 var app = builder.Build();
 
-// Configura o pipeline de requisição HTTP.
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
