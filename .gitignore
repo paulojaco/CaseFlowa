@@ -1,0 +1,11 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/OrderSystem/.vs
+/OrderSystem/OrderGenerator/bin/Debug/net8.0
+/OrderSystem/OrderGenerator/obj
+/OrderSystem/OrderGenerator.Core/bin/Debug/net8.0
+/OrderSystem/OrderGenerator.Core/obj
+/.vs/CaseFlowa/CopilotIndices/17.14.1696.13113
+/.vs
