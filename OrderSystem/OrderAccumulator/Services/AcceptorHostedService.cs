@@ -30,7 +30,7 @@ namespace OrderAccumulator.Services
                 var storeFactory = new FileStoreFactory(settings);
                 var logFactory = new FileLogFactory(settings);
 
-                _acceptor = new ThreadedSocketAcceptor(_fixApp, storeFactory, settings, logFactory);
+                _acceptor = new ThreadedSocketAcceptor(_fixApp, storeFactory, settings, logFactory, new QuickFix.FIX44.MessageFactory());
                 _acceptor.Start();
 
                 _logger.LogInformation("FIX Acceptor started. Listening on port 5001.");

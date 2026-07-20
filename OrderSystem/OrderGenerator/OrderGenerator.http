@@ -1,4 +1,4 @@
-@OrderGenerator_HostAddress = http://localhost:5197
+@OrderGenerator_HostAddress = http://localhost:5100
 
 GET {{OrderGenerator_HostAddress}}/weatherforecast/
 Accept: application/json

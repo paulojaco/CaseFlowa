@@ -12,3 +12,7 @@
 /OrderSystem/OrderAccumulator/bin/Debug/net8.0
 /OrderSystem/OrderAccumulator/obj/Debug/net8.0
 /OrderSystem/OrderAccumulator/obj
+/OrderSystem/OrderAccumulator/fix_logs
+/OrderSystem/OrderAccumulator/fix_store
+/OrderSystem/OrderGenerator/fix_logs
+/OrderSystem/OrderGenerator/fix_store

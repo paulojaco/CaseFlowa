@@ -15,4 +15,18 @@
     <PackageReference Include="QuickFIXn.FIX4.4" Version="1.13.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="acceptor.cfg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="FIX44.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="fix_logs\" />
+    <Folder Include="fix_store\" />
+  </ItemGroup>
+
 </Project>

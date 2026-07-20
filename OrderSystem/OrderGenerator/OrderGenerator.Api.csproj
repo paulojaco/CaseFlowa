@@ -14,4 +14,18 @@
     <ProjectReference Include="..\OrderGenerator.Core\OrderGenerator.Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="FIX44.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="initiator.cfg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="fix_logs\" />
+    <Folder Include="fix_store\" />
+  </ItemGroup>
+
 </Project>

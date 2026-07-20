@@ -35,7 +35,7 @@ namespace OrderGenerator.Core.Services
                 var storeFactory = new FileStoreFactory(settings);
                 var logFactory = new FileLogFactory(settings);
 
-                _initiator = new SocketInitiator(_fixService, storeFactory, settings, logFactory);
+                _initiator = new SocketInitiator(_fixService, storeFactory, settings, logFactory, new QuickFix.FIX44.MessageFactory());
                 _initiator.Start();
 
                 _logger.LogInformation("FIX Initiator started. Connecting to localhost:5001.");

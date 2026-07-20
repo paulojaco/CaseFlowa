@@ -34,8 +34,6 @@ namespace OrderGenerator.Controllers
             [FromBody] OrderRequest request,
             CancellationToken cancellationToken)
         {
-            // Validação adicional de negócio além das data annotations:
-            // A propriedade Price deve ser múltiplo de 0.01.
             if (request.Price % 0.01m != 0m)
             {
                 ModelState.AddModelError(nameof(request.Price), "O Price deve ser múltiplo de R$0.01.");
