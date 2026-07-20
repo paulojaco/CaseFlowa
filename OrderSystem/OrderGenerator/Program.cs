@@ -26,12 +26,6 @@ builder.Services.AddSingleton<FixInitiatorService>();
 builder.Services.AddSingleton<IFixInitiatorService>(sp => sp.GetRequiredService<FixInitiatorService>());
 builder.Services.AddHostedService<InitiatorHostedService>();
 
-builder.Services.AddHttpsRedirection(options =>
-{
-    options.HttpsPort = 5001;
-    options.RedirectStatusCode = StatusCodes.Status307TemporaryRedirect;
-});
-
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
@@ -40,7 +34,9 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
+app.UseCors("ViteFrontend");
+
+//app.UseHttpsRedirection();
 
 app.UseAuthorization();
 

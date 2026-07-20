@@ -1,6 +1,6 @@
 import { OrderRequest, OrderResponse, ConnectionStatus } from './types';
 
-const API_BASE_URL = 'http://localhost:5100/api';
+const API_BASE_URL = 'http://localhost:5197/api';
 
 export async function submitOrder(order: OrderRequest): Promise<OrderResponse> {
   const response = await fetch(`${API_BASE_URL}/orders`, {
