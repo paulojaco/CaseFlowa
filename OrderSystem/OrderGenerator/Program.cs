@@ -4,15 +4,15 @@ using System.Globalization;
 
 var builder = WebApplication.CreateBuilder(args);
 
-//builder.Services.AddCors(options =>
-//{
-//    options.AddPolicy("ViteFrontend", policy =>
-//    {
-//        policy.WithOrigins("http://localhost:5173", "http://127.0.0.1:5173")
-//              .AllowAnyHeader()
-//              .AllowAnyMethod();
-//    });
-//});
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("ViteFrontend", policy =>
+    {
+        policy.WithOrigins("http://localhost:5173", "http://127.0.0.1:5173")
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
 
 
 CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
@@ -26,7 +26,11 @@ builder.Services.AddSingleton<FixInitiatorService>();
 builder.Services.AddSingleton<IFixInitiatorService>(sp => sp.GetRequiredService<FixInitiatorService>());
 builder.Services.AddHostedService<InitiatorHostedService>();
 
-//builder.WebHost.UseUrls("http://localhost:5100");
+builder.Services.AddHttpsRedirection(options =>
+{
+    options.HttpsPort = 5001;
+    options.RedirectStatusCode = StatusCodes.Status307TemporaryRedirect;
+});
 
 var app = builder.Build();
 
