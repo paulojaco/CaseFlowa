@@ -4,13 +4,7 @@ using OrderGenerator.Core.Services.Interfaces;
 using QuickFix;
 using QuickFix.Fields;
 using QuickFix.FIX44;
-using System;
 using System.Collections.Concurrent;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using static System.Net.Mime.MediaTypeNames;
 using Message = QuickFix.Message;
 
 namespace OrderGenerator.Core.Services
