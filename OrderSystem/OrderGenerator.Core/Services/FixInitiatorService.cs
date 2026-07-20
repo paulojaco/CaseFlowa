@@ -143,6 +143,38 @@ namespace OrderGenerator.Core.Services
             };
         }
 
+        // NEW: handler para ExecutionReport — completa a TaskCompletionSource pendente
+        public void OnMessage(ExecutionReport report, SessionID sessionID)
+        {
+            try
+            {
+                string clOrdId = report.IsSetField(ClOrdID.TAG) ? report.ClOrdID.Value : string.Empty;
+
+                if (string.IsNullOrEmpty(clOrdId))
+                {
+                    _logger.LogWarning("ExecutionReport recebido sem ClOrdID. ExecType={ExecType}",
+                        report.IsSetField(ExecType.TAG) ? report.ExecType.Value : '?');
+                    return;
+                }
+
+                if (_pendingOrders.TryGetValue(clOrdId, out var tcs))
+                {
+                    _logger.LogInformation("ExecutionReport recebido: ClOrdID={ClOrdID} ExecType={ExecType}",
+                        clOrdId, report.IsSetField(ExecType.TAG) ? report.ExecType.Value : '?');
+
+                    tcs.TrySetResult(report);
+                }
+                else
+                {
+                    _logger.LogInformation("ExecutionReport para ClOrdID desconhecido: {ClOrdID}", clOrdId);
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Erro ao processar ExecutionReport.");
+            }
+        }
+
         private static OrderResponse BuildResponse(string clOrdId, OrderRequest request, ExecutionReport report)
         {
             char execType = report.ExecType.Value;
