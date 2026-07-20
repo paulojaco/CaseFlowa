@@ -9,3 +9,6 @@
 /OrderSystem/OrderGenerator.Core/obj
 /.vs/CaseFlowa/CopilotIndices/17.14.1696.13113
 /.vs
+/OrderSystem/OrderAccumulator/bin/Debug/net8.0
+/OrderSystem/OrderAccumulator/obj/Debug/net8.0
+/OrderSystem/OrderAccumulator/obj

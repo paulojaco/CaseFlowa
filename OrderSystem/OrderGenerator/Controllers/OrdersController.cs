@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
-using OrderGenerator.Core.Interfaces;
 using OrderGenerator.Core.Models;
+using OrderGenerator.Core.Services.Interfaces;
 
 namespace OrderGenerator.Controllers
 {

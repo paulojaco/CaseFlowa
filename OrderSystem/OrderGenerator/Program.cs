@@ -1,5 +1,5 @@
-using OrderGenerator.Core.Interfaces;
 using OrderGenerator.Core.Services;
+using OrderGenerator.Core.Services.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 

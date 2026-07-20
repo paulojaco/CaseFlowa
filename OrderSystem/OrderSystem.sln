@@ -1,13 +1,17 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.37502.11 d17.14
+VisualStudioVersion = 17.14.37502.11
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrderGenerator.Api", "OrderGenerator\OrderGenerator.Api.csproj", "{8BE35435-1F27-45B9-A27B-0425841A8947}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "OrderGenerator", "OrderGenerator", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrderGenerator.Core", "OrderGenerator.Core\OrderGenerator.Core.csproj", "{6F969641-3DAB-48A0-BB30-5334C63A26D8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "OrderAccumulator", "OrderAccumulator", "{8F89BA05-1D83-4F80-BE9C-C0CE7310F90B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrderAccumulator", "OrderAccumulator\OrderAccumulator.csproj", "{0EEE0BE3-3CC9-4D7E-8246-4410E8D8C6B6}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -23,6 +27,10 @@ Global
 		{6F969641-3DAB-48A0-BB30-5334C63A26D8}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6F969641-3DAB-48A0-BB30-5334C63A26D8}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6F969641-3DAB-48A0-BB30-5334C63A26D8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0EEE0BE3-3CC9-4D7E-8246-4410E8D8C6B6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0EEE0BE3-3CC9-4D7E-8246-4410E8D8C6B6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0EEE0BE3-3CC9-4D7E-8246-4410E8D8C6B6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0EEE0BE3-3CC9-4D7E-8246-4410E8D8C6B6}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -30,6 +38,7 @@ Global
 	GlobalSection(NestedProjects) = preSolution
 		{8BE35435-1F27-45B9-A27B-0425841A8947} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{6F969641-3DAB-48A0-BB30-5334C63A26D8} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{0EEE0BE3-3CC9-4D7E-8246-4410E8D8C6B6} = {8F89BA05-1D83-4F80-BE9C-C0CE7310F90B}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {20157BD3-B09C-4A93-91DF-0DE1DEDD636B}

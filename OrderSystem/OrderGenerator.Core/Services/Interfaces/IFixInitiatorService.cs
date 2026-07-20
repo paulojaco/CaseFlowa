@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace OrderGenerator.Core.Interfaces
+namespace OrderGenerator.Core.Services.Interfaces
 {
     public interface IFixInitiatorService
     {

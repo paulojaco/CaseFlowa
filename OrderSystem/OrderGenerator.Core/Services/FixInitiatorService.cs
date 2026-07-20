@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
-using OrderGenerator.Core.Interfaces;
 using OrderGenerator.Core.Models;
+using OrderGenerator.Core.Services.Interfaces;
 using QuickFix;
 using QuickFix.Fields;
 using QuickFix.FIX44;
