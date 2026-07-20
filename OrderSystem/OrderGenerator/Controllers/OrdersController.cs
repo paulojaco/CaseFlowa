@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Mvc;
+Ôªøusing Microsoft.AspNetCore.Mvc;
 using OrderGenerator.Core.Models;
 using OrderGenerator.Core.Services.Interfaces;
 
@@ -21,11 +21,11 @@ namespace OrderGenerator.Controllers
         }
 
         /// <summary>
-        /// Envia uma nova ordem para o mecanismo de liquidaÁ„o via FIX 4.4.
-        /// A requisiÁ„o HTTP bloqueia atÈ que um ExecutionReport seja recebido ou atÈ ocorrer um timeout.
+        /// Envia uma nova ordem para o mecanismo de liquida√ß√£o via FIX 4.4.
+        /// A requisi√ß√£o HTTP bloqueia at√© que um ExecutionReport seja recebido ou at√© ocorrer um timeout.
         /// </summary>
         /// <param name="request">O order request validado.</param>
-        /// <param name="cancellationToken">Token de cancelamento da requisiÁ„o HTTP.</param>
+        /// <param name="cancellationToken">Token de cancelamento da requisi√ß√£o HTTP.</param>
         [HttpPost]
         [ProducesResponseType(typeof(OrderResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
@@ -34,16 +34,10 @@ namespace OrderGenerator.Controllers
             [FromBody] OrderRequest request,
             CancellationToken cancellationToken)
         {
-            if (request.Price % 0.01m != 0m)
-            {
-                ModelState.AddModelError(nameof(request.Price), "O Price deve ser m˙ltiplo de R$0.01.");
-                return ValidationProblem();
-            }
-
             if (!_fixService.IsSessionLoggedOn)
             {
                 return StatusCode(StatusCodes.Status503ServiceUnavailable,
-                    new { error = "A sess„o FIX n„o est· conectada. Verifique se o OrderAccumulator est· em execuÁ„o." });
+                    new { error = "A sess√£o FIX n√£o est√° conectada. Verifique se o OrderAccumulator est√° em execu√ß√£o." });
             }
 
             _logger.LogInformation("HTTP order received: {Symbol} {Side} {Qty}@{Price}",
@@ -54,7 +48,7 @@ namespace OrderGenerator.Controllers
         }
 
         /// <summary>
-        /// Health check ó returns current FIX session status.
+        /// Health check ‚Äî returns current FIX session status.
         /// </summary>
         [HttpGet("status")]
         public IActionResult GetStatus()

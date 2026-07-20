@@ -17,3 +17,6 @@
 /OrderSystem/OrderGenerator/fix_logs
 /OrderSystem/OrderGenerator/fix_store
 /OrderSystem/OrderGenerator.Frontend/node_modules
+/OrderSystem/OrderAccumulator.Tests/bin/Debug/net8.0
+/OrderSystem/OrderAccumulator.Tests/obj/Debug/net8.0
+/OrderSystem/OrderAccumulator.Tests/obj

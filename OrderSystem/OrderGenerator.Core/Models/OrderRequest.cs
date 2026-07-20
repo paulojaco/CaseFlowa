@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
 namespace OrderGenerator.Core.Models
 {
@@ -17,7 +17,8 @@ namespace OrderGenerator.Core.Models
         public int Quantity { get; init; }
 
         [Required]
-        [Range(typeof(decimal), "0.01", "999.99", ErrorMessage = "O Preço deve estar entre R$0.01 e R$999.99.")]
+        [Range(0.01, 999.99, ErrorMessage = "O Preço deve estar entre R$0.01 e R$999.99.")]
+        [MultipleOf(0.01, ErrorMessage = "O Preço deve ser múltiplo de R$0.01 (no máximo 2 casas decimais).")]
         public decimal Price { get; init; }
     }
 }
