@@ -16,3 +16,4 @@
 /OrderSystem/OrderAccumulator/fix_store
 /OrderSystem/OrderGenerator/fix_logs
 /OrderSystem/OrderGenerator/fix_store
+/OrderSystem/OrderGenerator.Frontend/node_modules
